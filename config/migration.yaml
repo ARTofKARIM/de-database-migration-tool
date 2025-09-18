@@ -1,0 +1,20 @@
+source:
+  type: "sqlite"
+  url: "jdbc:sqlite:data/source.db"
+target:
+  type: "postgresql"
+  url: "jdbc:postgresql://localhost:5432/target_db"
+  username: "admin"
+  password: "${DB_PASSWORD}"
+migration:
+  batch_size: 1000
+  parallel_tables: 4
+  validate: true
+  dry_run: false
+  tables:
+    - name: "users"
+      transform: true
+    - name: "orders"
+      transform: true
+    - name: "products"
+      transform: false
